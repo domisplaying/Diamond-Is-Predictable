@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html >
+<head>
+  <title>Diamond is Unbreakable</title>
+  <style>
+body {
+    font-size: 12px;
+    background-color: black;
+}
+.header {
+    font-size: 35px;
+    font-weight: 500;
+    margin-top: 30px;
+    margin-bottom: 80px;
+    color: #B9F2FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.second-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.third-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 75%;
+}
+.input-box {
+    width: calc(100% / 2 - 20px);
+    margin-bottom: 20px;
+}
+.details {
+    color: white;
+    font-size: 25px;
+    font-weight: 500;
+}
+input {
+    border: 2px solid #B9F2FF;
+    background-color: #161d29;
+    margin-bottom: 10px;
+    color: white;
+    height: 30px;
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+select {
+    background-color: #B9F2FF;
+    margin-bottom: 1em;
+    padding: .25em;
+    border: 0;
+    border-bottom: 2px solid currentcolor; 
+    font-weight: bold;
+    letter-spacing: .15em;
+    border-radius: 0;
+    &:focus, &:active {
+    outline: 0;
+    border-bottom-color: red;
+    }
+}
+.btn {
+  width: 180px;
+  height: 60px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid #91C9FF;
+  outline: none;
+  transition: 1s ease-in-out;
+}
+
+svg {
+  position: absolute;
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 150 480;
+  stroke-dashoffset: 150;
+  transition: 1s ease-in-out;
+}
+
+.btn:hover {
+  transition: 1s ease-in-out;
+  background: #4F95DA;
+}
+
+.btn span {
+  color: white;
+  font-size: 18px;
+  font-weight: 100;
+}
+.answer {
+    font-size: 35px;
+    font-weight: 500;
+    text-align: center;
+    color: #B9F2FF;
+}
+
+  </style> 
+</head>
+
+<body>
+    <div class="header">Diamond Price Prediction</div>
+
+    <form action="/predict"method="post">
+        <div class="second-box">
+            <div class="third-box">
+                <div class="input-box">
+                    <span class="details">Carat:</span>
+                    <input type="text" name="carat" placeholder=" Carat" required>
+                </div>
+                <div class="input-box">
+                    <span class="details">Depth:</span>
+                    <input type="text" name="depth" placeholder=" Depth" required>
+                </div>
+                <div class="input-box">
+                <span class="details">Table:</span>
+                <input type="text" name="table" placeholder=" Table" required>
+                </div>
+                <div class="input-box">
+                <span class="details">Length:</span>
+                <input type="text" name="length" placeholder=" Length" required>
+                </div>
+                <div class="input-box">
+                <span class="details">Width:</span>
+                <input type="text" name="width" placeholder=" Width" required>
+                </div>
+                <div class="input-box">
+                <span class="details">Height:</span>
+                <input type="text" name="height" placeholder=" Height" required>
+                </div>
+                <div class="input-box">
+                <span class="details">Cut:</span>
+                <select id="cut" name="cut" required>
+                    <option value="Ideal">Ideal</option>
+                    <option value="Premium">Premium</option>
+                    <option value="Very Good">Very Good</option>
+                    <option value="Good">Good</option>
+                    <option value="Fair">Fair</option>
+                </select>
+                </div>
+                <div class="input-box">
+                <span class="details">Color:</span>
+                <select id="color" name="color" required>
+                    <option value="D">D</option>
+                    <option value="E">E</option>
+                    <option value="F">F</option>
+                    <option value="G">G</option>
+                    <option value="H">H</option>
+                    <option value="I">I</option>
+                    <option value="J">J</option>
+                </select>
+                </div>
+                <div class="input-box">
+                <span class="details">Clarity:</span>
+                <select id="clarity" name="clarity" required>
+                    <option value="SI2">SI2</option>
+                    <option value="SI1">SI1</option>
+                    <option value="VS1">VS1</option>
+                    <option value="VS2">VS2</option>
+                    <option value="VVS1">VVS1</option>
+                    <option value="VVS2">VVS2</option>
+                    <option value="I1">I1</option>
+                    <option value="IF">IF</option>
+                </select>
+                </div>
+            </div>
+        </div>
+        <div class="second-box">
+            <button class="btn" type="submit">
+                <svg width="180px" height="60px" viewBox="0 0 180 60" class="border">
+                  <polyline points="179,1 179,59 1,59 1,1 179,1" class="bg-line" />
+                  <polyline points="179,1 179,59 1,59 1,1 179,1" class="hl-line" />
+                </svg>
+            <span>Evaluate Price</span>
+          </button>
+        </div>
+    </form>
+    
+    <div class="answer">
+        <p>{{ price }}</p>
+    </div>
+</body>
+</html>
