@@ -1,6 +1,6 @@
 # Diamond Is Unbreakable
 
-The fourth project of Poly Year 2 Semester 2. A web application that can predict the price of diamonds.
+The fourth project of Poly Year 2 Semester 2. A web application that can predict the price of diamonds using a gradient boosting regressor model.
 
 ## Motivation
 
