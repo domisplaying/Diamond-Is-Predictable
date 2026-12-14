@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html >
+<html lang="en">
 <head>
-  <title>Diamond is Predictable</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diamond Is Predictable</title>
   <style>
 body {
     font-size: 12px;
     background-color: black;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 .header {
     font-size: 35px;
     font-weight: 500;
     margin-top: 30px;
-    margin-bottom: 80px;
+    margin-bottom: 60px;
     color: #B9F2FF;
     display: flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
 }
 .second-box {
     display: flex;
@@ -27,6 +31,7 @@ body {
     flex-wrap: wrap;
     justify-content: space-between;
     width: 75%;
+    max-width: 900px;
 }
 .input-box {
     width: calc(100% / 2 - 20px);
@@ -34,137 +39,143 @@ body {
 }
 .details {
     color: white;
-    font-size: 25px;
+    font-size: 20px;
     font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
 }
 input {
     border: 2px solid #B9F2FF;
     background-color: #161d29;
     margin-bottom: 10px;
     color: white;
-    height: 30px;
+    height: 36px;
     width: 90%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 0 10px;
+    box-sizing: border-box;
+    font-size: 16px;
 }
 select {
     background-color: #B9F2FF;
     margin-bottom: 1em;
-    padding: .25em;
+    padding: 0.4em 0.6em;
     border: 0;
-    border-bottom: 2px solid currentcolor; 
+    border-bottom: 2px solid currentcolor;
     font-weight: bold;
-    letter-spacing: .15em;
+    letter-spacing: 0.1em;
     border-radius: 0;
-    &:focus, &:active {
+    font-size: 15px;
+    width: 90%;
+}
+select:focus, select:active {
     outline: 0;
     border-bottom-color: red;
-    }
 }
 .btn {
-  width: 180px;
-  height: 60px;
-  cursor: pointer;
-  background: transparent;
-  border: 1px solid #91C9FF;
-  outline: none;
-  transition: 1s ease-in-out;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 60px;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid #91C9FF;
+    outline: none;
+    transition: 0.4s ease-in-out;
+    margin-top: 10px;
 }
-
 svg {
-  position: absolute;
-  fill: none;
-  stroke: #fff;
-  stroke-dasharray: 150 480;
-  stroke-dashoffset: 150;
-  transition: 1s ease-in-out;
+    position: absolute;
+    left: 0;
+    top: 0;
+    fill: none;
+    stroke: #fff;
+    stroke-dasharray: 150 480;
+    stroke-dashoffset: 150;
+    transition: 1s ease-in-out;
 }
-
 .btn:hover {
-  transition: 1s ease-in-out;
-  background: #4F95DA;
+    background: #4F95DA;
 }
-
+.btn:hover svg {
+    stroke-dashoffset: -480;
+}
 .btn span {
-  color: white;
-  font-size: 18px;
-  font-weight: 100;
+    color: white;
+    font-size: 18px;
+    font-weight: 300;
 }
 .answer {
     font-size: 35px;
     font-weight: 500;
     text-align: center;
     color: #B9F2FF;
+    margin-top: 24px;
 }
-
-  </style> 
+.error {
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    color: #ff6b6b;
+    margin-top: 20px;
+}
+  </style>
 </head>
 
 <body>
     <div class="header">Diamond Price Prediction</div>
 
-    <form action="/predict"method="post">
+    <form action="/predict" method="post">
         <div class="second-box">
             <div class="third-box">
                 <div class="input-box">
-                    <span class="details">Carat:</span>
-                    <input type="text" name="carat" placeholder=" Carat" required>
+                    <label class="details" for="carat">Carat:</label>
+                    <input id="carat" type="number" step="any" min="0.01" name="carat" placeholder="e.g. 0.30" value="{{ form_values.get('carat', '') }}" required>
                 </div>
                 <div class="input-box">
-                    <span class="details">Depth:</span>
-                    <input type="text" name="depth" placeholder=" Depth" required>
+                    <label class="details" for="depth">Depth (%):</label>
+                    <input id="depth" type="number" step="any" min="0.01" name="depth" placeholder="e.g. 62.0" value="{{ form_values.get('depth', '') }}" required>
                 </div>
                 <div class="input-box">
-                <span class="details">Table:</span>
-                <input type="text" name="table" placeholder=" Table" required>
+                    <label class="details" for="table">Table (%):</label>
+                    <input id="table" type="number" step="any" min="0.01" name="table" placeholder="e.g. 54.0" value="{{ form_values.get('table', '') }}" required>
                 </div>
                 <div class="input-box">
-                <span class="details">Length:</span>
-                <input type="text" name="length" placeholder=" Length" required>
+                    <label class="details" for="length">Length (x, mm):</label>
+                    <input id="length" type="number" step="any" min="0.01" name="length" placeholder="e.g. 4.31" value="{{ form_values.get('length', '') }}" required>
                 </div>
                 <div class="input-box">
-                <span class="details">Width:</span>
-                <input type="text" name="width" placeholder=" Width" required>
+                    <label class="details" for="width">Width (y, mm):</label>
+                    <input id="width" type="number" step="any" min="0.01" name="width" placeholder="e.g. 4.34" value="{{ form_values.get('width', '') }}" required>
                 </div>
                 <div class="input-box">
-                <span class="details">Height:</span>
-                <input type="text" name="height" placeholder=" Height" required>
+                    <label class="details" for="height">Height (z, mm):</label>
+                    <input id="height" type="number" step="any" min="0.01" name="height" placeholder="e.g. 2.68" value="{{ form_values.get('height', '') }}" required>
                 </div>
                 <div class="input-box">
-                <span class="details">Cut:</span>
-                <select id="cut" name="cut" required>
-                    <option value="Ideal">Ideal</option>
-                    <option value="Premium">Premium</option>
-                    <option value="Very Good">Very Good</option>
-                    <option value="Good">Good</option>
-                    <option value="Fair">Fair</option>
-                </select>
+                    <label class="details" for="cut">Cut:</label>
+                    <select id="cut" name="cut" required>
+                        {% for opt in ["Ideal", "Premium", "Very Good", "Good", "Fair"] %}
+                        <option value="{{ opt }}" {% if form_values.get('cut') == opt %}selected{% endif %}>{{ opt }}</option>
+                        {% endfor %}
+                    </select>
                 </div>
                 <div class="input-box">
-                <span class="details">Color:</span>
-                <select id="color" name="color" required>
-                    <option value="D">D</option>
-                    <option value="E">E</option>
-                    <option value="F">F</option>
-                    <option value="G">G</option>
-                    <option value="H">H</option>
-                    <option value="I">I</option>
-                    <option value="J">J</option>
-                </select>
+                    <label class="details" for="color">Color:</label>
+                    <select id="color" name="color" required>
+                        {% for opt in ["D", "E", "F", "G", "H", "I", "J"] %}
+                        <option value="{{ opt }}" {% if form_values.get('color') == opt %}selected{% endif %}>{{ opt }}</option>
+                        {% endfor %}
+                    </select>
                 </div>
                 <div class="input-box">
-                <span class="details">Clarity:</span>
-                <select id="clarity" name="clarity" required>
-                    <option value="SI2">SI2</option>
-                    <option value="SI1">SI1</option>
-                    <option value="VS1">VS1</option>
-                    <option value="VS2">VS2</option>
-                    <option value="VVS1">VVS1</option>
-                    <option value="VVS2">VVS2</option>
-                    <option value="I1">I1</option>
-                    <option value="IF">IF</option>
-                </select>
+                    <label class="details" for="clarity">Clarity:</label>
+                    <select id="clarity" name="clarity" required>
+                        {% for opt in ["SI2", "SI1", "VS1", "VS2", "VVS1", "VVS2", "I1", "IF"] %}
+                        <option value="{{ opt }}" {% if form_values.get('clarity') == opt %}selected{% endif %}>{{ opt }}</option>
+                        {% endfor %}
+                    </select>
                 </div>
             </div>
         </div>
@@ -174,13 +185,21 @@ svg {
                   <polyline points="179,1 179,59 1,59 1,1 179,1" class="bg-line" />
                   <polyline points="179,1 179,59 1,59 1,1 179,1" class="hl-line" />
                 </svg>
-            <span>Evaluate Price</span>
-          </button>
+                <span>Evaluate Price</span>
+            </button>
         </div>
     </form>
-    
+
+    {% if error %}
+    <div class="error">
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+
+    {% if price %}
     <div class="answer">
         <p>{{ price }}</p>
     </div>
+    {% endif %}
 </body>
 </html>
