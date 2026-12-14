@@ -1,5 +1,6 @@
 """Flask web application for Diamond Is Predictable."""
 
+import os
 from pathlib import Path
 import joblib
 import numpy as np
@@ -85,4 +86,5 @@ def predict():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=False)
